@@ -2,7 +2,7 @@ import { businessConfig } from '../config/business';
 import { MOTION_DURATIONS, MOTION_EASE } from '../motion/tokens';
 import { useGsapScope } from '../motion/useGsapScope';
 import { WholesalePaddyWatermark } from './HeritageIllustrations';
-import { ArrowUpRightIcon, MapPinIcon } from './Icons';
+import { ArrowUpRightIcon, PhoneIcon } from './Icons';
 
 export function Wholesale() {
   const { wholesale, contact } = businessConfig;
@@ -58,10 +58,22 @@ export function Wholesale() {
             </p>
 
             <div className="wholesale-actions">
-              <a href="#contact" className="btn btn-on-dark btn-magnetic">
-                <MapPinIcon />
-                View Portfolio Note
+              <a href={contact.phoneHref} className="btn btn-on-dark btn-magnetic tabular">
+                <PhoneIcon />
+                Call {contact.phoneDisplay}
               </a>
+
+              {contact.whatsappNumber && (
+                <a
+                  href={`https://wa.me/${contact.whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary-on-dark btn-arrow"
+                >
+                  WhatsApp Enquiry
+                  <ArrowUpRightIcon size={15} />
+                </a>
+              )}
 
               <a
                 href={contact.googleMapsUrl}
@@ -69,7 +81,7 @@ export function Wholesale() {
                 rel="noopener noreferrer"
                 className="btn btn-secondary-on-dark btn-arrow"
               >
-                Reference Map
+                Get Directions
                 <ArrowUpRightIcon size={15} />
               </a>
             </div>

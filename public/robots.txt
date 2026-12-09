@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hariharatraders.vercel.app/sitemap.xml
+Sitemap: https://hariharatraders.pages.dev/sitemap.xml

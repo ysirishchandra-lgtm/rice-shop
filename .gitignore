@@ -7,6 +7,8 @@ dist-ssr/
 
 # Deployment & local caches
 .vercel/
+.wrangler/
+.dev.vars
 .vite/
 *.tsbuildinfo
 

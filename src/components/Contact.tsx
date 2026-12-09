@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { businessConfig } from '../config/business';
 import { MOTION_EASE } from '../motion/tokens';
 import { useGsapScope } from '../motion/useGsapScope';
-import { ArrowUpRightIcon, MapPinIcon } from './Icons';
+import { ArrowUpRightIcon, MapPinIcon, PhoneIcon } from './Icons';
 
 export function Contact() {
   const { brand, contact } = businessConfig;
@@ -47,19 +47,14 @@ export function Contact() {
       <div className="container">
         <div className="contact-grid">
           <div className="contact-details">
-            <p className="eyebrow">Portfolio Project Note &amp; Location Reference</p>
+            <p className="eyebrow">Contact &amp; Location</p>
             <h2 id="contact-heading" className="section-heading">
-              {brand.name} Concept
+              Visit {brand.name}
             </h2>
 
             <dl className="contact-list">
               <div className="contact-row">
-                <dt className="contact-label">Demonstration Status</dt>
-                <dd className="contact-value">{contact.portfolioDisclaimer}</dd>
-              </div>
-
-              <div className="contact-row">
-                <dt className="contact-label">Reference Address</dt>
+                <dt className="contact-label">Store Address</dt>
                 <dd className="contact-value">
                   <address className="contact-address">
                     {brand.wordmark}
@@ -74,32 +69,53 @@ export function Contact() {
               </div>
 
               <div className="contact-row">
-                <dt className="contact-label">Enquiries</dt>
+                <dt className="contact-label">Telephone</dt>
                 <dd className="contact-value">
-                  Live commercial phone and WhatsApp enquiries are disabled in this personal portfolio demonstration.
+                  <a href={contact.phoneHref} className="contact-phone-link tabular">
+                    {contact.phoneDisplay}
+                  </a>
                 </dd>
               </div>
+
+              {contact.operatingHours && contact.operatingHours.length > 0 && (
+                <div className="contact-row">
+                  <dt className="contact-label">Business Hours</dt>
+                  <dd className="contact-value tabular">
+                    {contact.operatingHours.map((line) => (
+                      <div key={line}>{line}</div>
+                    ))}
+                  </dd>
+                </div>
+              )}
             </dl>
 
             <div className="contact-actions">
+              <a href={contact.phoneHref} className="btn btn-primary btn-magnetic tabular">
+                <PhoneIcon />
+                Call Now
+              </a>
+
+              {contact.whatsappNumber && (
+                <a
+                  href={`https://wa.me/${contact.whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary btn-arrow"
+                >
+                  WhatsApp
+                  <ArrowUpRightIcon size={15} />
+                </a>
+              )}
+
               <a
                 href={contact.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-primary btn-magnetic btn-arrow"
+                className="btn btn-secondary btn-arrow"
               >
                 <MapPinIcon />
-                Reference Map
-                <ArrowUpRightIcon size={15} />
+                Get Directions
               </a>
-
-              <button
-                type="button"
-                className="btn btn-secondary"
-                onClick={handleCopyAddress}
-              >
-                {copied ? 'Address Copied' : 'Copy Address'}
-              </button>
             </div>
           </div>
 
@@ -107,7 +123,7 @@ export function Contact() {
             <div className="contact-map-frame">
               <div className="contact-map-card">
                 <div className="contact-map-card-top">
-                  <span className="contact-map-tag">Reference Location</span>
+                  <span className="contact-map-tag">Google Maps Location</span>
                   <span className="contact-map-rule" aria-hidden="true" />
                 </div>
 
@@ -127,7 +143,7 @@ export function Contact() {
                     className="btn btn-primary btn-magnetic"
                   >
                     <MapPinIcon />
-                    Open Reference Map
+                    Open in Google Maps
                   </a>
                   <button
                     type="button"
@@ -147,7 +163,7 @@ export function Contact() {
                 rel="noopener noreferrer"
                 className="contact-map-link btn-arrow"
               >
-                Open Reference Map
+                Open in Google Maps
                 <ArrowUpRightIcon size={14} />
               </a>
             </div>

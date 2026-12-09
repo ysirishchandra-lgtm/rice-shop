@@ -65,7 +65,7 @@ export function Navbar({ items }: NavbarProps) {
             ))}
           </ul>
           <a href="#contact" className="btn btn-primary nav-cta">
-            Project Note
+            Contact Us
           </a>
         </nav>
 
@@ -107,14 +107,14 @@ export function Navbar({ items }: NavbarProps) {
                 className="btn btn-primary"
                 onClick={handleNavClick}
               >
-                Project Note
+                Contact Us
               </a>
               <a
-                href="#story"
-                className="btn btn-secondary"
+                href={businessConfig.contact.phoneHref}
+                className="btn btn-secondary tabular"
                 onClick={handleNavClick}
               >
-                View Rice Story
+                Call {businessConfig.contact.phoneDisplay}
               </a>
             </div>
           </div>

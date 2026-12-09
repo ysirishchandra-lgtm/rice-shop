@@ -54,16 +54,10 @@ export function Products() {
                 )}
 
                 <div className="product-actions">
-                  {contact.commercialEnquiriesEnabled && contact.phoneHref ? (
-                    <a href={contact.phoneHref} className="btn btn-secondary">
-                      <PhoneIcon size={15} />
-                      Enquire
-                    </a>
-                  ) : (
-                    <a href="#contact" className="btn btn-secondary">
-                      Concept Note
-                    </a>
-                  )}
+                  <a href={contact.phoneHref} className="btn btn-secondary">
+                    <PhoneIcon size={15} />
+                    Enquire
+                  </a>
                 </div>
               </div>
             </article>

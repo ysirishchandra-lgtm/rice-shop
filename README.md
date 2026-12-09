@@ -1,23 +1,28 @@
-# Harihara Traders — Unofficial Portfolio Web Design & Motion Demonstration
+# Harihara Traders — Commercial Public Promotional Website
 
-An unofficial, personal, non-commercial web design and frontend motion engineering portfolio demonstration inspired by **Harihara Traders**, a rice wholesaler at **11-4-488, Opposite Life Spring Hospital, Chilkalguda, Secunderabad, Telangana, India**.
+A lightweight, static commercial promotional website for **Harihara Traders**, a rice wholesaler and retailer located at **11-4-488, Opposite Life Spring Hospital, Chilkalguda, Secunderabad, Telangana, India**.
 
-> **Portfolio Notice:** This project is strictly a design and frontend engineering demonstration hosted on Vercel Hobby (`$0/month`). Live commercial enquiries (`tel:` links, WhatsApp, and product pricing/orders) are disabled.
+## Commercial Business Details
 
-## Live Deployment
+- **Business Name:** Harihara Traders
+- **Category:** Rice Wholesaler & Retailer
+- **Telephone:** `+91 9000319234` (`tel:+919000319234`)
+- **Address:** 11-4-488, Opposite Life Spring Hospital, Chilkalguda, Secunderabad, Telangana, India
+- **Google Maps Listing:** [Harihara Traders on Google Maps](https://www.google.com/maps/place/Harihara+Traders/data=!4m2!3m1!1s0x3bcb996702f66461:0x6663474ce9cbe0e)
 
-- **Production URL:** https://hariharatraders.vercel.app/
-- **GitHub Repository:** https://github.com/ysirishchandra-lgtm/rice-shop
-- **Vercel Project:** `hariharatraders` (`main` branch auto-deployment enabled)
+## Hosting Separation (Cloudflare Commercial vs Vercel Portfolio)
+
+- **Commercial Production (`main` -> Cloudflare Pages):** Hosted on **Cloudflare Pages Free** (`https://hariharatraders.pages.dev/`), whose Self-Serve Subscription Agreement permits commercial static promotional websites with unlimited free static asset bandwidth. Pushing to `main` automatically deploys to Cloudflare Pages.
+- **Preserved Portfolio Snapshot (`portfolio-vercel` -> Vercel Hobby):** The previous non-commercial portfolio demonstration remains preserved on the `portfolio-vercel` branch / `portfolio-vercel-v1` tag, with Vercel's GitHub integration disconnected so commercial commits to `main` never trigger Vercel Hobby builds.
 
 ## Technology Stack
 
 - **Framework:** React 19 + TypeScript
 - **Build Tool:** Vite 6
-- **Motion:** GSAP 3.15.1 + ScrollTrigger (standard no-charge license) with `prefers-reduced-motion` support
+- **Motion Engineering:** GSAP 3.15.1 + ScrollTrigger (standard no-charge license) with `prefers-reduced-motion` support and interactive video playback fallback
 - **Styling:** Modular CSS with CSS custom properties (`tokens.css`, `base.css`, `sections.css`)
 - **Typography:** Cormorant Garamond (headings) & Plus Jakarta Sans (body)
-- **Architecture:** Static single-page frontend with zero backend, database, login, or e-commerce dependencies
+- **Architecture:** Static single-page promotional site with zero backend, database, login, shopping cart, or payment systems
 
 ## Local Development
 
@@ -44,22 +49,26 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
-## Configuration & Content
+## Video Optimization & Asset Maintenance
 
-All display text, portfolio disclosures, media paths, and reference links are managed centrally in:
-
-- `src/config/business.ts`
-
-Live commercial contact actions (`commercialEnquiriesEnabled: false`) and unconfirmed catalog/gallery items remain disabled by design.
-
-## Asset & SEO Organization
+All store contact details, copy, media paths, and optional sections are configured centrally in `src/config/business.ts`:
 
 - `public/assets/brand/` — Official logo lockup (`logo-nav.png`), emblem (`logo-emblem.png`), and Open Graph image (`og-image.png`)
-- `public/assets/hero/` — Optimized desktop (`1280×720`) and mobile `4:3` (`720×540`) WebM/MP4 play-once hero videos and WebP stills
-- `public/favicon*.png`, `public/apple-touch-icon.png` — Browser icons
-- `index.html`, `public/sitemap.xml`, `public/robots.txt` — Canonical URL, Open Graph metadata, `CreativeWork` JSON-LD, and crawl configuration for `https://hariharatraders.vercel.app/`
-- `assets-originals/` — Preserved untouched original assets (excluded from Git and `dist/`)
+- `public/assets/hero/` — FFmpeg-optimized audio-free, fast-start hero videos (`harihara-cinematic-hero.webm` / `.mp4` for desktop `16:9` at `1280×720`; `harihara-cinematic-hero-mobile.webm` / `.mp4` for mobile `4:3` at `720×540`) paired with WebP settle stills (`hero-video-final.webp`, `hero-video-mobile-final.webp`)
+- `public/favicon*.png`, `public/apple-touch-icon.png` — Application and browser icons
+- `assets-originals/` — Preserved untouched original logo, hero photograph, and Gemini source video (excluded from Git and `dist/`)
 
-## Deployment (Vercel)
+Conditional sections (`products`, `riceStory`, `gallery`, `whatsappNumber`, `operatingHours`) remain automatically hidden until verified store content is provided.
 
-The repository includes `vercel.json` preconfigured for Vite static output (`dist/`) with security headers and immutable caching on `/assets/*`. Pushing to `main` on GitHub automatically triggers a production deployment to **https://hariharatraders.vercel.app/**.
+## Cloudflare Pages Deployment & Headers
+
+- **GitHub Integration:** Connected to `ysirishchandra-lgtm/rice-shop` (`main` branch, Vite preset, `npm run build`, output directory `dist`).
+- **Headers (`public/_headers`):** Configures `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, and `Referrer-Policy: strict-origin-when-cross-origin` across all routes; sets `Cache-Control: public, max-age=31536000, immutable` on content-hashed Vite `/assets/*` bundles; and overrides replaceable unhashed media under `/assets/hero/*` and `/assets/brand/*` to `public, max-age=86400, must-revalidate`.
+- **SEO Files:** Canonical URL, Open Graph metadata, `WholesaleStore` JSON-LD, `public/sitemap.xml`, and `public/robots.txt`.
+
+## Remaining Business Information
+
+- Confirmed rice varieties, descriptions, pack sizes, and studio product photography
+- WhatsApp Business availability confirmation for `+91 9000319234`
+- Business operating hours and weekly closed day
+- Genuine owner-supplied storefront, interior, rice bag, and display photographs

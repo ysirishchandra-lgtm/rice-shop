@@ -36,10 +36,9 @@ export interface BusinessConfig {
     footerLogoSrc: string | null;
   };
   contact: {
-    /** Commercial enquiry links are disabled in this non-commercial portfolio demonstration. */
-    commercialEnquiriesEnabled: boolean;
-    phoneDisplay: string | null;
-    phoneHref: string | null;
+    phoneDisplay: string;
+    phoneHref: string;
+    /** Null until WhatsApp availability is confirmed. */
     whatsappNumber: string | null;
     addressLines: string[];
     fullAddress: string;
@@ -50,8 +49,8 @@ export interface BusinessConfig {
     country: string;
     googleMapsUrl: string;
     googleMapsEmbedUrl: string;
+    /** Null until business hours are confirmed by the owner. */
     operatingHours: string[] | null;
-    portfolioDisclaimer: string;
   };
   reviews: {
     platform: string;
@@ -105,15 +104,14 @@ export const businessConfig: BusinessConfig = {
   brand: {
     name: 'Harihara Traders',
     wordmark: 'HARIHARA TRADERS',
-    category: 'Unofficial Personal Portfolio Demonstration',
+    category: 'Rice Wholesaler & Retailer',
     approvedLogoSrc: '/assets/brand/logo-nav.png',
-    approvedLogoAlt: 'Harihara Traders portfolio concept emblem',
+    approvedLogoAlt: 'Harihara Traders',
     footerLogoSrc: '/assets/brand/logo-nav.png',
   },
   contact: {
-    commercialEnquiriesEnabled: false,
-    phoneDisplay: null,
-    phoneHref: null,
+    phoneDisplay: '+91 9000319234',
+    phoneHref: 'tel:+919000319234',
     whatsappNumber: null,
     addressLines: [
       '11-4-488, Opposite Life Spring Hospital',
@@ -132,8 +130,6 @@ export const businessConfig: BusinessConfig = {
     googleMapsEmbedUrl:
       'https://maps.google.com/maps?q=17.4272,78.5082&t=&z=16&ie=UTF8&iwloc=&output=embed',
     operatingHours: null,
-    portfolioDisclaimer:
-      'Unofficial personal portfolio demonstration for design and motion engineering review only. Not an official commercial website; live commercial enquiries are disabled.',
   },
   reviews: {
     platform: 'Google',
@@ -142,10 +138,10 @@ export const businessConfig: BusinessConfig = {
       'https://www.google.com/maps/place/Harihara+Traders/data=!4m2!3m1!1s0x3bcb996702f66461:0x6663474ce9cbe0e',
   },
   hero: {
-    eyebrow: 'Unofficial Portfolio Demonstration · Chilkalguda Concept',
+    eyebrow: 'Rice Wholesaler & Retailer · Chilkalguda, Secunderabad',
     headline: 'Rooted in Tradition. Focused on Quality.',
     supportingText:
-      'An unofficial personal portfolio demonstration showcasing editorial design and cinematic motion inspired by Harihara Traders, Secunderabad.',
+      'Discover rice products for your home and business at Harihara Traders, Secunderabad.',
     desktopImageSrc: '/assets/hero/hero-video-final.webp',
     desktopImageSrcSet: '/assets/hero/hero-video-final.webp 1280w',
     mobileImageSrc: '/assets/hero/hero-video-mobile-final.webp',
@@ -159,45 +155,45 @@ export const businessConfig: BusinessConfig = {
     videoMobilePosterSrc: '/assets/hero/hero-video-mobile-final.webp',
   },
   about: {
-    headline: 'An editorial rice-trade concept grounded in Chilkalguda',
+    headline: 'Your Chilkalguda rice shop and wholesale counter',
     paragraphs: [
-      'This personal, non-commercial portfolio demonstration presents an editorial brand and motion concept inspired by Harihara Traders at 11-4-488, Opposite Life Spring Hospital, Chilkalguda, Secunderabad.',
-      'Designed strictly for design and frontend engineering demonstration, commercial ordering and live telephone enquiry channels are intentionally disabled.',
+      'Harihara Traders is a rice wholesaler and retail rice shop at 11-4-488, Opposite Life Spring Hospital, Chilkalguda, Secunderabad.',
+      'As local rice traders in Secunderabad, we welcome walk-in household buyers as well as commercial enquiries. Visit the store in person to see current grain stocks or call +91 9000319234 for wholesale rice enquiries before your trip.',
     ],
     audienceGroups: [
       {
         title: 'Household & Retail Buyers',
         detail:
-          'Concept layout designed to help everyday shoppers understand store context and grain heritage clearly.',
+          'Walk into our Chilkalguda store to compare available rice varieties in person for daily family cooking.',
       },
       {
         title: 'Grocery & Kirana Stores',
         detail:
-          'Concept architecture structured for neighbourhood provision merchants and retail buyers.',
+          'Direct wholesale counter access for neighbourhood provision merchants and local retail shops.',
       },
       {
         title: 'Restaurants, Hotels & Caterers',
         detail:
-          'Editorial presentation illustrating hospitality and catering trade clarity without e-commerce clutter.',
+          'Dedicated trade enquiries handled directly by phone or at the shop counter for commercial kitchens.',
       },
     ],
     shopImageSrc: null,
-    shopImageAlt: 'Harihara Traders concept reference in Chilkalguda, Secunderabad',
+    shopImageAlt: 'Harihara Traders storefront in Chilkalguda, Secunderabad',
   },
   wholesale: {
     headline: 'For Your Home. For Your Business.',
     supportingText:
-      'This section illustrates how household and commercial buyer journeys are framed in the portfolio design concept. Live commercial enquiries and phone ordering are disabled on this demonstration.',
+      'From single household purchases to commercial kitchen and store sourcing, speak directly with our Chilkalguda counter for current availability.',
     channels: [
       {
-        audience: 'Retail & Walk-In Concept',
+        audience: 'Retail & Walk-In Purchases',
         guidance:
-          'Demonstrates clear physical-landmark wayfinding for household buyers near Life Spring Hospital, Chilkalguda.',
+          'Visit us opposite Life Spring Hospital in Chilkalguda or call ahead to check today’s available rice stocks.',
       },
       {
-        audience: 'Wholesale & Trade Concept',
+        audience: 'Wholesale & Trade Enquiries',
         guidance:
-          'Demonstrates structured trade-enquiry messaging for commercial buyers; live phone enquiries are disabled in this demo.',
+          'Call +91 9000319234 directly to discuss bulk requirements and confirm availability with the store.',
       },
     ],
   },
