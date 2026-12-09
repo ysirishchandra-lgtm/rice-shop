@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rice-shop-rose.vercel.app/sitemap.xml
+Sitemap: https://hariharatraders.vercel.app/sitemap.xml
