@@ -1,0 +1,59 @@
+:root {
+  /* Approved Brand Palette */
+  --brand-forest: #173D2B;
+  --brand-forest-hover: #112E20;
+  --brand-ivory: #F7F3E8;
+  --brand-ivory-surface: #EFE9DA;
+  --brand-ivory-elevated: #FAF7F0;
+  --brand-gold: #C49A48;
+  --brand-gold-text: #8A6823;
+  --brand-earth: #70543C;
+  --brand-charcoal: #202820;
+
+  /* Semantic Text & Surface Ramp */
+  --bg-canvas: var(--brand-ivory);
+  --bg-surface: var(--brand-ivory-surface);
+  --bg-elevated: var(--brand-ivory-elevated);
+
+  --ink-primary: var(--brand-charcoal);
+  --ink-secondary: rgba(32, 40, 32, 0.8);
+  --ink-muted: rgba(32, 40, 32, 0.7);
+  --ink-on-dark: var(--brand-ivory);
+  --ink-on-dark-muted: rgba(247, 243, 232, 0.82);
+
+  /* Signature Hairlines (Earth Brown tint) */
+  --border-hairline: rgba(112, 84, 60, 0.18);
+  --border-strong: rgba(23, 61, 43, 0.34);
+  --border-on-dark: rgba(247, 243, 232, 0.18);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* 4px Spacing Rhythm */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-28: 112px;
+
+  /* Radii */
+  --radius-control: 4px;
+  --radius-frame: 6px;
+
+  /* Layout */
+  --container-max: 1200px;
+  --gutter-mobile: 20px;
+  --gutter-desktop: 32px;
+  --nav-height: 72px;
+
+  /* Restrained Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 220ms;
+  --duration-reveal: 480ms;
+}

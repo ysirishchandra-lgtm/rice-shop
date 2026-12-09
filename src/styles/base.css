@@ -1,0 +1,255 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + var(--space-4));
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+picture,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-forest);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -100px;
+  z-index: 1000;
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--brand-forest);
+  color: var(--ink-on-dark);
+  border-radius: var(--radius-control);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter-mobile);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--gutter-desktop);
+  }
+}
+
+/* Editorial Typography Helpers */
+.eyebrow {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--brand-earth);
+}
+
+.section-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 3.2vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+}
+
+.lead-copy {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.68;
+  color: var(--ink-secondary);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Buttons (Uniform 44px+ accessible touch targets, crisp 4px corners) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 46px;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-control);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
+}
+
+.btn:active {
+  transform: scale(0.985);
+}
+
+.btn-primary {
+  background-color: var(--brand-forest);
+  color: var(--ink-on-dark);
+  border-color: var(--brand-forest);
+}
+
+.btn-primary:hover {
+  background-color: var(--brand-forest-hover);
+  border-color: var(--brand-forest-hover);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--brand-forest);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(23, 61, 43, 0.06);
+  border-color: var(--brand-forest);
+}
+
+.btn-on-dark {
+  background-color: var(--brand-ivory);
+  color: var(--brand-forest);
+  border-color: var(--brand-ivory);
+}
+
+.btn-on-dark:hover {
+  background-color: var(--brand-ivory-surface);
+}
+
+.btn-secondary-on-dark {
+  background-color: transparent;
+  color: var(--brand-ivory);
+  border-color: rgba(247, 243, 232, 0.42);
+}
+
+.btn-secondary-on-dark:hover {
+  background-color: rgba(247, 243, 232, 0.08);
+  border-color: var(--brand-ivory);
+}
+
+/* Section Rhythm */
+.section {
+  padding-block: var(--space-16);
+}
+
+.section-surface {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.section-forest {
+  background-color: var(--brand-forest);
+  color: var(--ink-on-dark);
+}
+
+.section-forest a:focus-visible,
+.section-forest button:focus-visible {
+  outline-color: var(--brand-ivory);
+}
+
+.eyebrow-on-dark {
+  color: var(--brand-gold);
+}
+
+.section-heading-on-dark {
+  color: var(--brand-ivory);
+}
+
+.lead-copy-on-dark {
+  color: var(--ink-on-dark-muted);
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding-block: var(--space-24);
+  }
+}
+
+/* Subtle Entrance Reveal (progressive: visible without JS or if observer fails) */
+.js-ready .reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity var(--duration-reveal) var(--ease-editorial),
+    transform var(--duration-reveal) var(--ease-editorial);
+}
+
+.js-ready .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js-ready .reveal,
+  .js-ready .reveal.is-visible,
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn,
+  a,
+  button {
+    transition: none;
+  }
+}
