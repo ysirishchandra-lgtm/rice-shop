@@ -12,7 +12,7 @@ A lightweight, static commercial promotional website for **Harihara Traders**, a
 
 ## Hosting Separation (Cloudflare Commercial vs Vercel Portfolio)
 
-- **Commercial Production (`main` -> Cloudflare Pages):** Hosted on **Cloudflare Pages Free** (`https://hariharatraders.pages.dev/`), whose Self-Serve Subscription Agreement permits commercial static promotional websites with unlimited free static asset bandwidth. Pushing to `main` automatically deploys to Cloudflare Pages.
+- **Commercial Production (`main` -> Cloudflare Workers Static Assets):** Hosted on **Cloudflare Workers Free** (`https://hariharatraders.ysirishchandra.workers.dev/`), whose Self-Serve Subscription Agreement permits commercial static promotional websites with unlimited free static asset bandwidth. Pushing to `main` automatically deploys to Cloudflare Workers.
 - **Preserved Portfolio Snapshot (`portfolio-vercel` -> Vercel Hobby):** The previous non-commercial portfolio demonstration remains preserved on the `portfolio-vercel` branch / `portfolio-vercel-v1` tag, with Vercel's GitHub integration disconnected so commercial commits to `main` never trigger Vercel Hobby builds.
 
 ## Technology Stack
@@ -60,9 +60,10 @@ All store contact details, copy, media paths, and optional sections are configur
 
 Conditional sections (`products`, `riceStory`, `gallery`, `whatsappNumber`, `operatingHours`) remain automatically hidden until verified store content is provided.
 
-## Cloudflare Pages Deployment & Headers
+## Cloudflare Workers Static Assets & Headers
 
-- **GitHub Integration:** Connected to `ysirishchandra-lgtm/rice-shop` (`main` branch, Vite preset, `npm run build`, output directory `dist`).
+- **GitHub Integration:** Connected to `ysirishchandra-lgtm/rice-shop` (`main` branch, `npm run build` followed by `npx wrangler deploy`).
+- **Configuration (`wrangler.jsonc`):** Deploys static output from `./dist` with `"not_found_handling": "single-page-application"` and `workers_dev` enabled.
 - **Headers (`public/_headers`):** Configures `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, and `Referrer-Policy: strict-origin-when-cross-origin` across all routes; sets `Cache-Control: public, max-age=31536000, immutable` on content-hashed Vite `/assets/*` bundles; and overrides replaceable unhashed media under `/assets/hero/*` and `/assets/brand/*` to `public, max-age=86400, must-revalidate`.
 - **SEO Files:** Canonical URL, Open Graph metadata, `WholesaleStore` JSON-LD, `public/sitemap.xml`, and `public/robots.txt`.
 
