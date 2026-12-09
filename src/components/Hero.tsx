@@ -8,7 +8,7 @@ import {
 } from '../motion/tokens';
 import { useMotionState } from '../motion/MotionProvider';
 import { useGsapScope } from '../motion/useGsapScope';
-import { MapPinIcon, PhoneIcon } from './Icons';
+import { ArrowUpRightIcon, MapPinIcon } from './Icons';
 
 interface NetworkInformationLike {
   saveData?: boolean;
@@ -18,7 +18,7 @@ interface NetworkInformationLike {
 type VideoPhase = 'idle' | 'playing' | 'paused' | 'settled';
 
 export function Hero() {
-  const { hero, brand, contact, products } = businessConfig;
+  const { hero, products } = businessConfig;
   const hasProducts = products.length > 0;
   const { heroReady } = useMotionState();
 
@@ -378,24 +378,14 @@ export function Hero() {
             ) : (
               <a href="#contact" className="btn btn-primary btn-magnetic">
                 <MapPinIcon />
-                Visit Our Store
+                Concept Overview
               </a>
             )}
 
-            {hasProducts ? (
-              <a href="#contact" className="btn btn-secondary">
-                Visit Our Store
-              </a>
-            ) : (
-              <a
-                href={contact.phoneHref}
-                className="btn btn-secondary tabular"
-                aria-label={`Call ${brand.name} at ${contact.phoneDisplay}`}
-              >
-                <PhoneIcon />
-                Call Now
-              </a>
-            )}
+            <a href="#story" className="btn btn-secondary btn-arrow">
+              Explore Rice Story
+              <ArrowUpRightIcon size={15} />
+            </a>
           </div>
         </div>
       </div>

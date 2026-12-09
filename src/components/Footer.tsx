@@ -61,12 +61,10 @@ export function Footer({ items }: FooterProps) {
           </div>
 
           <div className="footer-col">
-            <h2 className="footer-heading">Direct Contact</h2>
+            <h2 className="footer-heading">Project Details</h2>
             <ul className="footer-links">
               <li>
-                <a href={contact.phoneHref} className="footer-link tabular">
-                  {contact.phoneDisplay}
-                </a>
+                <span className="footer-link">Non-commercial portfolio demo</span>
               </li>
               <li>
                 <a
@@ -75,7 +73,7 @@ export function Footer({ items }: FooterProps) {
                   rel="noopener noreferrer"
                   className="footer-link"
                 >
-                  Google Maps Directions
+                  Reference Google Listing
                 </a>
               </li>
             </ul>
@@ -84,7 +82,7 @@ export function Footer({ items }: FooterProps) {
 
         <div className="footer-bottom">
           <p className="footer-copyright">
-            © {currentYear} {brand.name}. All rights reserved.
+            © {currentYear} Personal Portfolio Demonstration — Unofficial web design concept inspired by {brand.name}.
           </p>
         </div>
       </div>
